@@ -1,0 +1,13 @@
+services:
+  olt-monitor:
+    build: .
+    container_name: mtb-olt-monitor
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      OLT_FERNET_KEY: ${OLT_FERNET_KEY}
+      OLT_ADMIN_PASSWORD: ${OLT_ADMIN_PASSWORD}
+    volumes:
+      - ./data:/app/data
