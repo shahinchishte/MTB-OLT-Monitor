@@ -26,3 +26,16 @@ Set SECRET_KEY and OLT_FERNET_KEY in production. Generate Fernet key:
 The first release is a read-only monitoring foundation. Connection test only attempts CLI login and reads the prompt; no configuration commands are sent. Vendor-specific ONU/PON, optical RX power and LOS polling must be implemented and validated against each exact model and firmware. Do not expose management ports publicly; prefer VPN, SSH, read-only device accounts and firewall allowlists.
 
 Credentials are encrypted at rest with Fernet. Configure a persistent data volume and back up the SQLite database and encryption key separately.
+
+## Monitoring workspace (foundation release)
+
+The Monitoring menu now includes:
+- PON port inventory
+- ONU inventory with status and optional RX power entry
+- ONU signal-history records
+- Alarm center for manually recorded Offline / LOS states
+- Monitoring overview linked to the configured OLT inventory
+
+**Important:** These are inventory and manual-record workflows. They do not claim to discover ONUs or read live optical power yet. Automatic polling is intentionally gated until the exact model and firmware for each C-Data, Solitine, Hoso and BDPON OLT are confirmed and read-only commands are validated. Do not use manual records as live telemetry.
+
+The Docker image uses Gunicorn for serving Flask in production. Keep the OLT database volume and `OLT_FERNET_KEY` backed up together; never change the encryption key after storing OLT credentials unless a migration is performed.
